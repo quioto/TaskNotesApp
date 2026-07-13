@@ -49,7 +49,7 @@ export function useNoteFilter(notes: Note[]): UseNoteFilterReturn {
     }
 
     setFilteredNotes(result);
-  }, [notes, filterConfig]);
+  }, [notes, category, onlyFavorites, searchQuery]);
 
   return {
     filteredNotes,

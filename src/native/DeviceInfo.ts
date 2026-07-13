@@ -1,6 +1,6 @@
 import { NativeModules, Platform } from 'react-native';
 
-const { DeviceInfoModule } = NativeModules;
+const { DeviceInfoBridge: DeviceInfoModule } = NativeModules;
 
 export interface DeviceInfo {
   deviceName: string;
