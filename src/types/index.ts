@@ -10,6 +10,12 @@ export interface Note {
 
 export type NoteCategory = 'personal' | 'work' | 'ideas' | 'todo';
 
+export enum NoteSortMode {
+  NEWEST = 'newest',
+  OLDEST = 'oldest',
+  TITLE = 'title',
+}
+
 export interface CreateNotePayload {
   title: string;
   content: string;

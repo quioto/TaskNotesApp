@@ -16,6 +16,7 @@ import {
   Button,
   EmptyState,
   CategoryFilter,
+  SortSelector,
 } from '../components';
 
 import { useNotes } from '../context/NotesContext';
@@ -23,6 +24,7 @@ import { useTheme } from '../context/ThemeContext';
 
 import { useNoteFilter } from '../hooks/useNoteFilter';
 import { useDeviceInfo } from '../hooks/useDeviceInfo';
+import { useNoteSort } from '../hooks/useNoteSort';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
@@ -31,6 +33,8 @@ export function HomeScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const { filteredNotes, filterConfig, setCategory, setSearchQuery } =
     useNoteFilter(notes);
+
+  const { sortedNotes, sortMode, setSortMode } = useNoteSort(filteredNotes);
 
   const { deviceInfo } = useDeviceInfo();
 
@@ -88,14 +92,19 @@ export function HomeScreen({ navigation }: Props) {
         onSelectCategory={setCategory}
       />
 
-      {filteredNotes.length === 0 ? (
+      <SortSelector
+        selectedSortMode={sortMode}
+        onSelectSortMode={setSortMode}
+      />
+
+      {sortedNotes.length === 0 ? (
         <EmptyState
           title="Nenhuma nota encontrada"
           description="Crie sua primeira nota tocando no botão abaixo."
         />
       ) : (
         <FlatList
-          data={filteredNotes}
+          data={sortedNotes}
           renderItem={({ item }) => (
             <NoteCard
               note={item}
